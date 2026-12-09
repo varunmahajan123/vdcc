@@ -21,7 +21,7 @@ export const siteMetadata: Metadata = {
   ],
   authors: [{ name: brand.name }],
   creator: brand.name,
-  metadataBase: new URL("https://vdcc.in"), // Update with actual domain
+  metadataBase: new URL("https://vdcc-web.vercel.app"),
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -55,7 +55,7 @@ export function createPageMetadata(
     title: overrides.title,
     description: overrides.description || siteMetadata.description,
     alternates: {
-      canonical: overrides.path ? `https://vdcc.in${overrides.path}` : "https://vdcc.in",
+      canonical: overrides.path ? `https://vdcc-web.vercel.app${overrides.path}` : "https://vdcc-web.vercel.app",
     },
     robots: {
       index: true,

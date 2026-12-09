@@ -14,6 +14,9 @@ import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase/config";
 import { toast } from "react-hot-toast";
 
+/** The VDCC App (login, fees, homework, results) lives here. */
+const APP_URL = "https://vdcc-app.vercel.app/install";
+
 export function Navbar() {
     const { user, vdccUser, loading } = useAuth();
     const [isOpen, setIsOpen] = useState(false);
@@ -97,8 +100,8 @@ export function Navbar() {
                         </div>
                     ) : (
                         <div className="flex items-center gap-4 pl-4 border-l border-white/10">
-                            <Button href="/login" size="sm" variant="ghost">
-                                Login
+                            <Button href={APP_URL} size="sm" variant="ghost">
+                                Get VDCC App
                             </Button>
                             <Button 
                                 href={`https://wa.me/91${brand.contact.primaryPhone.replace(/\D/g, "")}`}
@@ -167,8 +170,8 @@ export function Navbar() {
                                     </div>
                                 ) : (
                                     <>
-                                        <Button href="/login" variant="ghost" className="w-full" onClick={() => setIsOpen(false)}>
-                                            Login
+                                        <Button href={APP_URL} variant="ghost" className="w-full" onClick={() => setIsOpen(false)}>
+                                            Get VDCC App
                                         </Button>
                                         <Button 
                                             href={`https://wa.me/91${brand.contact.primaryPhone.replace(/\D/g, "")}`}
