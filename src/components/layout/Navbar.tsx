@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { mainNav } from "@/config/navigation";
 import { brand } from "@/config/brand";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "../ui/Button";
@@ -115,13 +115,23 @@ export function Navbar() {
                     )}
                 </nav>
 
-                {/* Mobile Toggle */}
-                <button
-                    className="md:hidden p-2 text-text-primary focus:outline-none"
-                    onClick={() => setIsOpen(!isOpen)}
-                >
-                    {isOpen ? <X size={24} /> : <Menu size={24} />}
-                </button>
+                {/* Mobile: app button always visible + menu toggle */}
+                <div className="md:hidden flex items-center gap-2">
+                    <a
+                        href={APP_URL}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#1E4FD8] px-4 py-2 text-sm font-bold text-white shadow-md active:scale-95 transition-transform"
+                    >
+                        <Download size={16} aria-hidden />
+                        Get App
+                    </a>
+                    <button
+                        className="p-2 text-text-primary focus:outline-none"
+                        aria-label={isOpen ? "Close menu" : "Open menu"}
+                        onClick={() => setIsOpen(!isOpen)}
+                    >
+                        {isOpen ? <X size={24} /> : <Menu size={24} />}
+                    </button>
+                </div>
             </div>
 
             {/* Mobile Nav */}
@@ -170,7 +180,7 @@ export function Navbar() {
                                     </div>
                                 ) : (
                                     <>
-                                        <Button href={APP_URL} variant="ghost" className="w-full" onClick={() => setIsOpen(false)}>
+                                        <Button href={APP_URL} variant="primary" className="w-full" onClick={() => setIsOpen(false)}>
                                             Get VDCC App
                                         </Button>
                                         <Button 
